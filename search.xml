@@ -63,7 +63,7 @@
       
       <categories>
           
-          <category> 后端开发 </category>
+          <category> 雀跃 </category>
           
       </categories>
       
@@ -72,11 +72,11 @@
             
             <tag> Spring Boot </tag>
             
-            <tag> 阿里云OSS </tag>
-            
             <tag> MyBatis </tag>
             
             <tag> React </tag>
+            
+            <tag> 阿里云OSS </tag>
             
         </tags>
       
@@ -94,7 +94,7 @@
       
       <categories>
           
-          <category> 后端开发 </category>
+          <category> 雀跃 </category>
           
       </categories>
       
@@ -127,7 +127,7 @@
       
       <categories>
           
-          <category> 后端开发 </category>
+          <category> 雀跃 </category>
           
       </categories>
       
@@ -136,9 +136,9 @@
             
             <tag> Redis </tag>
             
-            <tag> MySQL </tag>
-            
             <tag> Spring Boot </tag>
+            
+            <tag> MySQL </tag>
             
         </tags>
       
