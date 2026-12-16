@@ -1,0 +1,35 @@
+html[data-eye-care] {
+  --global-bg: #dce9d9;
+  --card-bg: #e9f2e3;
+  --font-color: #354638;
+}
+
+html[data-eye-care][data-theme="dark"] {
+  --global-bg: #141c18;
+  --card-bg: #202c25;
+  --font-color: #cedacb;
+}
+
+html[data-eye-care] body.read-mode {
+  --readmode-light-color: var(--card-bg);
+  --font-color: inherit;
+  --highlight-bg: var(--global-bg);
+}
+
+#rightside #eye-care[aria-pressed="true"] {
+  background-color: #237353;
+  color: #fff;
+}
+
+/* 只调整文章正文的无序列表，保留编号和目录样式。 */
+#article-container ul > li {
+  list-style-type: disc;
+}
+
+#article-container ul > li::marker {
+  color: #1267a5;
+}
+
+[data-theme="dark"] #article-container ul > li::marker {
+  color: #82caff;
+}
