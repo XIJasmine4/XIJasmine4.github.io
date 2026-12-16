@@ -42,31 +42,6 @@
     
     
     <entry>
-      <title>考研准备</title>
-      <link href="/2026/12/15/%E8%80%83%E7%A0%94%E5%87%86%E5%A4%87/"/>
-      <url>/2026/12/15/%E8%80%83%E7%A0%94%E5%87%86%E5%A4%87/</url>
-      
-        <content type="html"><![CDATA[<p>数学：现在是接近大三上的寒假，只考虑跟着张宇把基础过完。</p><p>英语：先把六级过了，背红宝石单词，语法不用看，不会的就直接问AI了，主要是作文。</p><p>408：数据结构的话过了一遍了，也有笔记，在期末复习的时候顺便把计算机组成原理过一遍。</p><p>其次完成个人项目，和备战蓝桥杯。</p>]]></content>
-      
-      
-      <categories>
-          
-          <category> 学习 </category>
-          
-      </categories>
-      
-      
-        <tags>
-            
-            <tag> 个人学习经验 </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
       <title>评论系统</title>
       <link href="/2026/12/03/%E9%9B%80%E8%B7%83/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/"/>
       <url>/2026/12/03/%E9%9B%80%E8%B7%83/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/</url>
@@ -718,9 +693,9 @@
       
         <tags>
             
-            <tag> java面试 </tag>
-            
             <tag> JUC </tag>
+            
+            <tag> java面试 </tag>
             
         </tags>
       

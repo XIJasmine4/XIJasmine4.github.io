@@ -527,7 +527,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!target) return
 
         e.preventDefault()
-        btf.scrollToDest(btf.getEleTop(document.getElementById(decodeURI(target.getAttribute('href')).replace('#', ''))), 300)
+        const heading = document.getElementById(decodeURIComponent(target.hash.slice(1)))
+        if (!heading) return
+        window.scrollTo({ top: btf.getEleTop(heading) - readingLine() + 2, behavior: 'smooth' })
         if (window.innerWidth < 900) {
           $cardTocLayout.classList.remove('open')
         }
@@ -556,33 +558,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const $articleList = $article.querySelectorAll('h1,h2,h3,h4,h5,h6')
     let detectItem = ''
 
-    // Optimization: Cache header positions
-    let headerList = []
-    const updateHeaderPositions = () => {
-      headerList = Array.from($articleList).map(ele => ({
-        ele,
-        top: btf.getEleTop(ele),
-        id: ele.id
-      }))
-    }
-
-    updateHeaderPositions()
-    btf.addEventListenerPjax(window, 'resize', btf.throttle(updateHeaderPositions, 200))
+    // 跳转与高亮用同一条阅读线，给顶部导航留出空间。
+    const readingLine = () => Math.min(150, Math.max(100, window.innerHeight * 0.15))
+    const headings = isToc
+      ? Array.from($tocLink, link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      : Array.from($articleList)
 
     const findHeadPosition = top => {
-      if (top === 0) return false
-
-      let currentId = ''
+      const line = readingLine()
       let currentIndex = ''
-
-      for (let i = 0; i < headerList.length; i++) {
-        const item = headerList[i]
-        if (top > item.top - 80) {
-          currentId = item.id ? '#' + encodeURI(item.id) : ''
-          currentIndex = i
-        } else {
-          break
-        }
+      let currentId = ''
+      for (let i = 0; top > 0 && i < headings.length; i++) {
+        const heading = headings[i]
+        if (!heading || !heading.getClientRects().length) continue
+        if (heading.getBoundingClientRect().top > line) break
+        currentIndex = i
+        currentId = '#' + encodeURI(heading.id)
       }
 
       if (detectItem === currentIndex) return
@@ -621,6 +612,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 100)
 
     btf.addEventListenerPjax(window, 'scroll', tocScrollFn, { passive: true })
+    btf.addEventListenerPjax(window, 'resize', tocScrollFn)
+    btf.addEventListenerPjax(window, 'pageshow', tocScrollFn)
+    if (window.ResizeObserver) {
+      const observer = new ResizeObserver(tocScrollFn)
+      observer.observe($article)
+      btf.addGlobalFn('pjaxCompleteOnce', () => observer.disconnect(), 'disconnectTocObserver')
+    }
+    tocScrollFn()
   }
 
   const handleThemeChange = mode => {
