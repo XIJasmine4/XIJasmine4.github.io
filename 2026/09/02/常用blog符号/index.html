@@ -160,6 +160,27 @@
   isToc: false,
   pageType: 'post'
 }</script><style>
+  @media (max-width: 768px) {
+    #recent-posts.masonry .recent-post-item { width: calc(50% - 6px); }
+  }
+  @media (max-width: 600px) {
+    #recent-posts.masonry .recent-post-item .post_cover { height: clamp(212px, 56vw, 260px); }
+    #recent-posts.masonry .recent-post-item > .recent-post-info {
+      padding: 12px clamp(12px, 3.5vw, 20px);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    #recent-posts.masonry .recent-post-info > .article-title { font-size: clamp(16px, 4.5vw, 20px); }
+    #recent-posts.masonry .article-meta-wrap { font-size: 12px; line-height: 1.7; }
+    #recent-posts.masonry .article-meta-separator { display: none; }
+    #recent-posts.masonry .article-meta {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
   @media (min-width: 1100px) {
     #recent-posts.masonry .recent-post-item { width: calc(100% / 3 - 8px); }
   }
